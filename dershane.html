@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midyat Extrem LGS</title>
+
+<style>
+body { margin: 0; font-family: Arial, sans-serif; }
+.topbar { background: #eee; padding: 10px; text-align: right; font-size: 14px; }
+.navbar { background: red; color: white; display: flex; justify-content: space-between; padding: 15px 30px; }
+.navbar h2 { margin: 0; }
+.menu a { color: white; margin: 0 10px; text-decoration: none; font-weight: bold; }
+.hero { height: 400px; background: url('https://images.unsplash.com/photo-1588072432836-e10032774350') no-repeat center; background-size: cover; display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
+.hero h1 { background: rgba(0,0,0,0.5); padding: 20px; border-radius: 10px; }
+.section { padding: 40px; text-align: center; }
+button { padding: 10px 20px; background: red; color: white; border: none; border-radius: 8px; cursor: pointer; }
+.card { background: #f4f4f4; padding: 20px; margin: 10px; border-radius: 10px; display: inline-block; width: 250px; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
+.modal-content { background: white; color: black; padding: 30px; border-radius: 10px; width: 300px; }
+.modal-content input { width: 100%; padding: 10px; margin: 5px 0; }
+</style>
+</head>
+
+<body>
+
+<div class="topbar">📧 midyat@extrem.com | 📞 0555 555 55 55</div>
+
+<div class="navbar">
+<h2>Midyat Extrem</h2>
+<div class="menu">
+<a href="#kurumsal">Kurumsal</a>
+<a href="#basari">Başarılarımız</a>
+<a href="#duyuru">Duyurular</a>
+<a href="#iletisim">İletişim</a>
+<a href="#" onclick="formAc()">Bursluluk Sınavı</a>
+</div>
+</div>
+
+<div class="hero"><h1>LGS'de Zirveye Çık! 🚀</h1></div>
+
+<div id="kurumsal" class="section"><h2>🏫 Kurumsal</h2><p>Modern eğitim kurumu.</p></div>
+
+<div id="basari" class="section"><h2>🏆 Başarılarımız</h2>
+<div class="card">2024 LGS Türkiye 1.si</div>
+<div class="card">%95 başarı</div>
+</div>
+
+<div id="duyuru" class="section"><h2>📢 Duyurular</h2>
+<div class="card">Deneme sınavı Pazar</div>
+</div>
+
+<div id="iletisim" class="section"><h2>📞 İletişim</h2>
+<p>Midyat / Mardin</p>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Bursluluk Kayıt</h3>
+    <input type="text" placeholder="Ad Soyad" id="ad">
+    <input type="text" placeholder="Telefon" id="tel">
+    <input type="text" placeholder="Okul" id="okul">
+    <button onclick="kayitOl()">Gönder</button>
+    <br><br>
+    <button onclick="kapat()">Kapat</button>
+  </div>
+</div>
+
+<!-- MÜDÜR PANEL -->
+<div class="section">
+<h2>🧑‍💼 Başvurular</h2>
+<button onclick="basvurulariGoster()">Göster</button>
+<p id="liste"></p>
+</div>
+
+<script>
+// scroll
+const links = document.querySelectorAll(".menu a");
+links.forEach(link => {
+    link.addEventListener("click", function(e) {
+        if(this.getAttribute("href").startsWith("#")) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute("href")).scrollIntoView({behavior:"smooth"});
+        }
+    });
+});
+
+// modal
+function formAc(){ document.getElementById("modal").style.display="flex"; }
+function kapat(){ document.getElementById("modal").style.display="none"; }
+
+// KAYIT
+function kayitOl(){
+ let ad=document.getElementById("ad").value;
+ let tel=document.getElementById("tel").value;
+ let okul=document.getElementById("okul").value;
+
+ let kayitlar=JSON.parse(localStorage.getItem("basvurular"))||[];
+ kayitlar.push({ad,tel,okul});
+ localStorage.setItem("basvurular",JSON.stringify(kayitlar));
+
+ alert("Kaydedildi");
+ kapat();
+}
+
+// GÖSTER
+function basvurulariGoster(){
+ let kayitlar=JSON.parse(localStorage.getItem("basvurular"))||[];
+ let yaz="";
+ kayitlar.forEach(k=>{
+  yaz+=k.ad+" - "+k.tel+" - "+k.okul+"<br>";
+ });
+ document.getElementById("liste").innerHTML=yaz;
+}
+</script>
+
+</body>
+</html>
